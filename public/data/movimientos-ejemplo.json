@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ejemplo-01",
+    "descripcion": "Sueldo quincenal",
+    "tipo": "ingreso",
+    "categoria": "Sueldo",
+    "monto": 9500,
+    "fecha": "2026-12-01"
+  },
+  {
+    "id": "ejemplo-02",
+    "descripcion": "Renta del departamento",
+    "tipo": "gasto",
+    "categoria": "Vivienda",
+    "monto": 4200,
+    "fecha": "2026-12-01"
+  },
+  {
+    "id": "ejemplo-03",
+    "descripcion": "Despensa semanal",
+    "tipo": "gasto",
+    "categoria": "Comida",
+    "monto": 1150.5,
+    "fecha": "2026-12-03"
+  },
+  {
+    "id": "ejemplo-04",
+    "descripcion": "Recarga de transporte",
+    "tipo": "gasto",
+    "categoria": "Transporte",
+    "monto": 300,
+    "fecha": "2026-12-04"
+  },
+  {
+    "id": "ejemplo-05",
+    "descripcion": "Proyecto freelance landing page",
+    "tipo": "ingreso",
+    "categoria": "Freelance",
+    "monto": 3200,
+    "fecha": "2026-12-05"
+  },
+  {
+    "id": "ejemplo-06",
+    "descripcion": "Recibo de luz",
+    "tipo": "gasto",
+    "categoria": "Servicios",
+    "monto": 487.3,
+    "fecha": "2026-12-06"
+  },
+  {
+    "id": "ejemplo-07",
+    "descripcion": "Cine con amigos",
+    "tipo": "gasto",
+    "categoria": "Entretenimiento",
+    "monto": 260,
+    "fecha": "2026-12-07"
+  },
+  {
+    "id": "ejemplo-08",
+    "descripcion": "Curso de JavaScript",
+    "tipo": "gasto",
+    "categoria": "Educación",
+    "monto": 499,
+    "fecha": "2026-12-08"
+  },
+  {
+    "id": "ejemplo-09",
+    "descripcion": "Consulta médica",
+    "tipo": "gasto",
+    "categoria": "Salud",
+    "monto": 650,
+    "fecha": "2026-12-09"
+  },
+  {
+    "id": "ejemplo-10",
+    "descripcion": "Venta de audífonos usados",
+    "tipo": "ingreso",
+    "categoria": "Venta",
+    "monto": 800,
+    "fecha": "2026-12-10"
+  }
+]

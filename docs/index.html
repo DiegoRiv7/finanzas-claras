@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Finanzas Claras: gestor de gastos e ingresos personales">
+  <title>Finanzas Claras · Gestor de gastos personales</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💸</text></svg>">
+  <script type="module" crossorigin src="./assets/index-C5ZN6On8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CHq2A7No.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="barra__marca">
+      <span class="barra__logo" aria-hidden="true">💸</span>
+      <div>
+        <h1 class="barra__titulo">Finanzas Claras</h1>
+        <p class="barra__subtitulo">Gestor de gastos personales</p>
+      </div>
+    </div>
+    <nav class="barra__acciones" aria-label="Acciones de datos">
+      <button type="button" class="boton boton--secundario" id="btnCargarEjemplo">Cargar datos de ejemplo</button>
+      <button type="button" class="boton boton--peligro-suave" id="btnBorrarTodo">Borrar todo</button>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <!-- Resumen -->
+    <section class="resumen" aria-label="Resumen financiero">
+      <article class="resumen__tarjeta">
+        <span class="resumen__etiqueta">Ingresos</span>
+        <strong class="resumen__valor resumen__valor--ingreso" id="totalIngresos">$0.00</strong>
+      </article>
+      <article class="resumen__tarjeta">
+        <span class="resumen__etiqueta">Gastos</span>
+        <strong class="resumen__valor resumen__valor--gasto" id="totalGastos">$0.00</strong>
+      </article>
+      <article class="resumen__tarjeta">
+        <span class="resumen__etiqueta">Balance</span>
+        <strong class="resumen__valor" id="balance">$0.00</strong>
+      </article>
+      <article class="resumen__tarjeta">
+        <span class="resumen__etiqueta">Registros</span>
+        <strong class="resumen__valor" id="contador">0</strong>
+      </article>
+    </section>
+
+    <div class="distribucion">
+      <!-- Formulario -->
+      <section class="panel" aria-labelledby="tituloFormulario">
+        <h2 class="panel__titulo" id="tituloFormulario">Nuevo movimiento</h2>
+        <form id="formMovimiento" class="formulario" novalidate>
+          <div class="campo">
+            <label for="descripcion">Descripción</label>
+            <input type="text" id="descripcion" name="descripcion" placeholder="Ej. Despensa semanal" maxlength="60">
+            <small class="campo__error" id="error-descripcion"></small>
+          </div>
+
+          <div class="formulario__fila">
+            <div class="campo">
+              <label for="monto">Monto (MXN)</label>
+              <input type="number" id="monto" name="monto" placeholder="0.00" min="0" step="0.01" inputmode="decimal">
+              <small class="campo__error" id="error-monto"></small>
+            </div>
+            <div class="campo">
+              <label for="fecha">Fecha</label>
+              <input type="date" id="fecha" name="fecha">
+              <small class="campo__error" id="error-fecha"></small>
+            </div>
+          </div>
+
+          <fieldset class="campo campo--tipo">
+            <legend>Tipo</legend>
+            <div class="selector-tipo">
+              <label class="selector-tipo__opcion">
+                <input type="radio" name="tipo" value="gasto" checked>
+                <span>Gasto</span>
+              </label>
+              <label class="selector-tipo__opcion">
+                <input type="radio" name="tipo" value="ingreso">
+                <span>Ingreso</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="campo">
+            <label for="categoria">Categoría</label>
+            <select id="categoria" name="categoria"></select>
+            <small class="campo__error" id="error-categoria"></small>
+          </div>
+
+          <div class="formulario__acciones">
+            <button type="submit" class="boton boton--primario" id="btnGuardar">Agregar movimiento</button>
+            <button type="button" class="boton boton--secundario oculto" id="btnCancelarEdicion">Cancelar edición</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Listado -->
+      <section class="panel panel--listado" aria-labelledby="tituloListado">
+        <div class="listado__cabecera">
+          <h2 class="panel__titulo" id="tituloListado">Movimientos</h2>
+          <span class="listado__conteo" id="conteoFiltrado"></span>
+        </div>
+
+        <form class="filtros" id="formFiltros" role="search" aria-label="Filtrar movimientos">
+          <input type="search" id="filtroTexto" placeholder="Buscar por descripción…" aria-label="Buscar por descripción">
+          <select id="filtroTipo" aria-label="Filtrar por tipo">
+            <option value="todos">Todos los tipos</option>
+            <option value="gasto">Gastos</option>
+            <option value="ingreso">Ingresos</option>
+          </select>
+          <select id="filtroCategoria" aria-label="Filtrar por categoría"></select>
+          <select id="orden" aria-label="Ordenar">
+            <option value="fecha-desc">Más recientes</option>
+            <option value="fecha-asc">Más antiguos</option>
+            <option value="monto-desc">Monto mayor</option>
+            <option value="monto-asc">Monto menor</option>
+          </select>
+        </form>
+
+        <div id="estado" aria-live="polite"></div>
+        <div class="tarjetas" id="listaMovimientos"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    Proyecto Final · Desarrollo de Software Front End 1 · Diego Rivera
+  </footer>
+
+  <!-- Avisos temporales -->
+  <div class="avisos" id="avisos" aria-live="polite"></div>
+
+  <!-- Confirmación de eliminación (sin confirm() nativo) -->
+  <dialog class="dialogo" id="dialogoEliminar" aria-labelledby="dialogoTitulo">
+    <form method="dialog" class="dialogo__contenido">
+      <h3 id="dialogoTitulo">¿Eliminar movimiento?</h3>
+      <p id="dialogoTexto"></p>
+      <div class="dialogo__acciones">
+        <button value="cancelar" class="boton boton--secundario">Cancelar</button>
+        <button value="confirmar" class="boton boton--peligro">Eliminar</button>
+      </div>
+    </form>
+  </dialog>
+
+</body>
+</html>

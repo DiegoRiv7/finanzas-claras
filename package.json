@@ -1,0 +1,18 @@
+{
+  "name": "finanzas-claras",
+  "version": "1.0.0",
+  "description": "Gestor de gastos personales - Proyecto Final Front End 1",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:pages": "vite build --outDir docs --emptyOutDir"
+  },
+  "author": "Diego Rivera",
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^5.4.21"
+  },
+  "private": true,
+  "type": "module"
+}
